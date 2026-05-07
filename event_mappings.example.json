@@ -1,0 +1,29 @@
+{
+  "event_mappings": [
+    {
+      "event_id": "shared-event-id",
+      "platforms": {
+        "Polymarket": {
+          "slug": "example-polymarket-slug",
+          "market_id": "replace-with-polymarket-condition-id"
+        },
+        "Kalshi": {
+          "ticker": "EXAMPLE-TICKER"
+        }
+      },
+      "outcome_mappings": {
+        "Polymarket": {
+          "YES": "YES",
+          "NO": "NO"
+        },
+        "Kalshi": {
+          "YES": "YES",
+          "NO": "NO"
+        }
+      },
+      "settlement_summary": "Replace with a human-reviewed statement that both markets settle on the same event and cutoff.",
+      "expiration_time": "2026-12-31T23:59:59Z",
+      "risk_level": "high"
+    }
+  ]
+}

@@ -1,0 +1,65 @@
+{
+  "runtime": {
+    "poll_interval_seconds": 5.0,
+    "min_net_spread_bps": 8.0,
+    "max_position_usd": 1000.0,
+    "quote_sizes_usd": [100, 250, 500, 1000],
+    "min_data_quality": "top_of_book",
+    "event_mappings_path": "event_mappings.example.json",
+    "history_window": 120,
+    "db_path": "data/prediction-opportunities.sqlite3",
+    "dedupe_window_seconds": 30.0,
+    "latency_penalty_bps_per_second": 2.0,
+    "stale_quote_seconds": 12.0
+  },
+  "risk": {
+    "min_confidence": 0.6,
+    "min_depth_usd": 200.0
+  },
+  "markets": [],
+  "prediction_markets": [
+    {
+      "name": "Polymarket",
+      "fee_bps": 0.0,
+      "slippage_bps": 5.0,
+      "latency_ms": 700,
+      "url": "https://polymarket.com",
+      "source": {
+        "type": "polymarket_gamma",
+        "base_url": "https://gamma-api.polymarket.com",
+        "clob_base_url": "https://clob.polymarket.com",
+        "timeout_seconds": 5.0,
+        "default_size": 1000.0,
+        "fetch_order_books": false,
+        "markets": [
+          {
+            "slug": "example-polymarket-slug",
+            "event_id": "shared-event-id",
+            "question": "Replace with the exact shared question"
+          }
+        ]
+      }
+    },
+    {
+      "name": "Kalshi",
+      "fee_bps": 7.0,
+      "slippage_bps": 5.0,
+      "latency_ms": 900,
+      "url": "https://kalshi.com",
+      "source": {
+        "type": "kalshi_markets",
+        "base_url": "https://api.elections.kalshi.com/trade-api/v2",
+        "timeout_seconds": 5.0,
+        "default_size": 1000.0,
+        "fetch_order_books": false,
+        "markets": [
+          {
+            "ticker": "EXAMPLE-TICKER",
+            "event_id": "shared-event-id",
+            "question": "Replace with the exact shared question"
+          }
+        ]
+      }
+    }
+  ]
+}

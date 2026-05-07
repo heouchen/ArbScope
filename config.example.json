@@ -1,0 +1,60 @@
+{
+  "runtime": {
+    "poll_interval_seconds": 5.0,
+    "min_net_spread_bps": 6.0,
+    "max_position_usd": 1500.0,
+    "quote_sizes_usd": [100, 250, 500, 1000, 1500],
+    "min_data_quality": "top_of_book",
+    "history_window": 80,
+    "db_path": "data/opportunities.sqlite3",
+    "dedupe_window_seconds": 30.0,
+    "latency_penalty_bps_per_second": 1.5,
+    "stale_quote_seconds": 10.0
+  },
+  "risk": {
+    "min_confidence": 0.55,
+    "min_depth_usd": 200.0
+  },
+  "markets": [
+    {
+      "name": "Binance",
+      "venue_type": "spot",
+      "fee_bps": 10.0,
+      "slippage_bps": 2.0,
+      "latency_ms": 350,
+      "symbols": ["BTC/USDT", "ETH/USDT"],
+      "source": {
+        "type": "binance_spot",
+        "base_url": "https://api.binance.com",
+        "timeout_seconds": 5.0
+      }
+    },
+    {
+      "name": "OKX",
+      "venue_type": "spot",
+      "fee_bps": 10.0,
+      "slippage_bps": 2.0,
+      "latency_ms": 400,
+      "symbols": ["BTC/USDT", "ETH/USDT"],
+      "source": {
+        "type": "okx_spot",
+        "base_url": "https://www.okx.com",
+        "timeout_seconds": 5.0
+      }
+    },
+    {
+      "name": "Kraken",
+      "venue_type": "spot",
+      "fee_bps": 16.0,
+      "slippage_bps": 2.0,
+      "latency_ms": 450,
+      "symbols": ["BTC/USDT", "ETH/USDT"],
+      "source": {
+        "type": "kraken_spot",
+        "base_url": "https://api.kraken.com/0",
+        "timeout_seconds": 5.0
+      }
+    }
+  ],
+  "prediction_markets": []
+}
